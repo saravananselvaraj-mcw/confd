@@ -37,4 +37,7 @@ release:
 		docker run -it --rm -v ${PWD}:/app -e "GOOS=$$platform" -e "GOARCH=amd64" -e "CGO_ENABLED=0" confd_builder go build -ldflags="-s -w -X main.GitSHA=${GIT_SHA}" -o bin/confd-${VERSION}-$$platform-amd64$$extension; \
 	done
 	@docker run -it --rm -v ${PWD}:/app -e "GOOS=linux" -e "GOARCH=arm64" -e "CGO_ENABLED=0" confd_builder go build -ldflags="-s -w -X main.GitSHA=${GIT_SHA}" -o bin/confd-${VERSION}-linux-arm64;
-	@upx bin/confd-${VERSION}-*
+# ARM64 support: native Windows on ARM64 binary
+	@docker run -it --rm -v ${PWD}:/app -e "GOOS=windows" -e "GOARCH=arm64" -e "CGO_ENABLED=0" confd_builder go build -ldflags="-s -w -X main.GitSHA=${GIT_SHA}" -o bin/confd-${VERSION}-windows-arm64.exe;
+# ARM64 support: UPX does not support PE ARM64, so skip the windows-arm64 binary
+	@upx $$(ls bin/confd-${VERSION}-* | grep -v windows-arm64)

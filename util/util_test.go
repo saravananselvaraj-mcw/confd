@@ -110,13 +110,13 @@ func TestRecursiveFilesLookup(t *testing.T) {
 	}
 	sort.Strings(files)
 	exceptedFiles := []string{
-		rootDir + "/" + "root.toml",
-		rootDir + "/subDir1/" + "sub1.toml",
-		rootDir + "/subDir1/" + "sub12.toml",
-		rootDir + "/subDir2/" + "sub2.toml",
-		rootDir + "/subDir2/" + "sub22.toml",
-		rootDir + "/subDir2/subSubDir/" + "subsub.toml",
-		rootDir + "/subDir2/subSubDir/" + "subsub2.toml",
+		filepath.Join(rootDir, "root.toml"),
+		filepath.Join(rootDir, "subDir1", "sub1.toml"),
+		filepath.Join(rootDir, "subDir1", "sub12.toml"),
+		filepath.Join(rootDir, "subDir2", "sub2.toml"),
+		filepath.Join(rootDir, "subDir2", "sub22.toml"),
+		filepath.Join(rootDir, "subDir2", "subSubDir", "subsub.toml"),
+		filepath.Join(rootDir, "subDir2", "subSubDir", "subsub2.toml"),
 	}
 	for i, f := range exceptedFiles {
 		if f != files[i] {

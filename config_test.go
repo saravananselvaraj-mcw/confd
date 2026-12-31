@@ -1,6 +1,7 @@
 package main
 
 import (
+	"path/filepath"
 	"reflect"
 	"testing"
 
@@ -18,8 +19,8 @@ func TestInitConfigDefaultConfig(t *testing.T) {
 		},
 		TemplateConfig: TemplateConfig{
 			ConfDir:     "/etc/confd",
-			ConfigDir:   "/etc/confd/conf.d",
-			TemplateDir: "/etc/confd/templates",
+			ConfigDir:   filepath.Join("/etc/confd", "conf.d"),
+			TemplateDir: filepath.Join("/etc/confd", "templates"),
 			Noop:        false,
 		},
 		ConfigFile: "/etc/confd/confd.toml",

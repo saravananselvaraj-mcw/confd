@@ -33,8 +33,8 @@ func createTempDirs() (string, error) {
 
 var templateResourceConfigTmpl = `
 [template]
-src = "{{.src}}"
-dest = "{{.dest}}"
+src = '{{.src}}'
+dest = '{{.dest}}'
 keys = [
   "foo",
 ]
@@ -61,6 +61,8 @@ func TestProcessTemplateResources(t *testing.T) {
 	if err != nil {
 		t.Errorf("Failed to create destFile: %s", err.Error())
 	}
+	// Close the handle so confd can replace the file (Windows cannot rename over an open file).
+	destFile.Close()
 	defer os.Remove(destFile.Name())
 
 	// Create the template resource configuration file.
